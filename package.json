@@ -27,6 +27,7 @@
     "@vitejs/plugin-react": "5.0.4",
     "electron": "43.8.3",
     "electron-builder": "26.15.3",
+    "rimraf": "file:./scripts/temp-cleanup",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "vite": "6.4.5"
@@ -105,6 +106,8 @@
     "app-builder-lib": { "tar": "8.1.7" },
     "@electron/rebuild": { "node-gyp": "13.2.0" },
     "minimatch@^9": "11.0.12",
-    "minimatch@^10": "11.0.12"
+    "minimatch@^10": "11.0.12",
+    "@electron/asar": "4.3.4",
+    "temp@0.9.4": { "rimraf": "$rimraf" }
   }
 }
