@@ -4,7 +4,7 @@ Panda Control includes the following open-source software:
 
 - React and React DOM 19.2.0 — Copyright (c) Meta Platforms, Inc. and affiliates.
 - Phosphor Icons for React 2.1.10 — Copyright (c) 2020 Phosphor Icons.
-- ws 8.22.0 — Copyright (c) 2011 Einar Otto Stangvik; Copyright (c) 2013 Arnout Kazemier and contributors; Copyright (c) 2016 Luigi Pinca and contributors.
+- ws 8.23.0 — Copyright (c) 2011 Einar Otto Stangvik; Copyright (c) 2013 Arnout Kazemier and contributors; Copyright (c) 2016 Luigi Pinca and contributors.
 
 These components are provided under the MIT License:
 

@@ -179,14 +179,15 @@ test('native package workflow launch-smokes Windows, AppImage, and DEB builds', 
   assert.match(workflow, /\/opt\/panda-control\/panda-control/);
 });
 
-test('release packages include third-party notices', () => {
+test('release packages include third-party notices', async () => {
   assert.deepEqual(packageConfig.build.extraResources, [{
     from: 'docs/THIRD_PARTY_NOTICES.md',
     to: 'THIRD_PARTY_NOTICES.md',
   }]);
   assert.match(thirdPartyNotices, /React and React DOM 19\.2\.0/);
   assert.match(thirdPartyNotices, /Phosphor Icons for React 2\.1\.10/);
-  assert.match(thirdPartyNotices, /ws 8\.22\.0/);
+  const lock = JSON.parse(await readFile(new URL('../package-lock.json', import.meta.url), 'utf8'));
+  assert.ok(thirdPartyNotices.includes(`- ws ${lock.packages['node_modules/ws'].version} —`));
   assert.match(thirdPartyNotices, /MIT License/);
 });
 

@@ -1,6 +1,6 @@
 {
   "name": "panda-control",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "A free Extrusion Therapy workshop tool for managing installed BIQU Panda accessories.",
   "desktopName": "panda-control",
   "author": "Extrusion Therapy",
