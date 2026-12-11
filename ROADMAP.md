@@ -2,7 +2,7 @@
 
 ## Current release
 
-Panda Control 0.1.6 supports normal operational control of Panda Status, Panda Breath, stock Panda Vent, and Panda Control Vent firmware on macOS, Windows, and 64-bit x86 Linux.
+Panda Control 0.1.7 supports normal operational control of Panda Status, Panda Breath, stock Panda Vent, and Panda Control Vent firmware on macOS, Windows, and 64-bit x86 Linux.
 
 Panda Control is for everyday operation after the accessory has been set up. Initial device setup remains in each accessory's own interface.
 

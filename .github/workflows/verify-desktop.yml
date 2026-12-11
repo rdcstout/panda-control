@@ -31,6 +31,7 @@ jobs:
         run: |
           gh run view "$PACKAGE_RUN" --json conclusion --jq .conclusion | grep -qx success
           gh run download "$PACKAGE_RUN" --dir candidates
+          sha256sum candidates/*/*
           npm install --prefix .package-test-driver --no-save --ignore-scripts --package-lock=false playwright-core@1.64.1
       - name: Install and verify Windows candidate
         if: runner.os == 'Windows'
@@ -54,9 +55,29 @@ jobs:
           PANDA_SCAN_SCREENSHOT: linux-scan.png
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb ./candidates/panda-control-linux-x64/*.deb
+          sudo apt-get install -y xvfb libfuse2t64 ./candidates/panda-control-linux-x64/*.deb
           xvfb-run -a node scripts/verify-packaged-scan.cjs /opt/panda-control/panda-control
           xvfb-run -a node scripts/verify-packaged-device-recovery.cjs /opt/panda-control/panda-control
+      - name: Verify mounted AppImage and Linux package contents
+        if: runner.os == 'Linux'
+        env:
+          PANDA_PLAYWRIGHT_MODULE: ${{ github.workspace }}/.package-test-driver/node_modules/playwright-core
+          PANDA_SCAN_SCREENSHOT: appimage-scan.png
+        run: |
+          set -euo pipefail
+          unset APPIMAGE_EXTRACT_AND_RUN
+          image=(candidates/panda-control-linux-x64/*.AppImage)
+          test "${#image[@]}" -eq 1
+          chmod +x "$image"
+          "$image" --appimage-extract > /dev/null
+          dpkg-deb --contents candidates/panda-control-linux-x64/*.deb > deb-files.txt
+          find squashfs-root -print > appimage-files.txt
+          if grep -E '/(\._|\.DS_Store)' deb-files.txt appimage-files.txt; then
+            echo 'Unexpected macOS metadata in Linux package' >&2
+            exit 1
+          fi
+          xvfb-run -a node scripts/verify-packaged-scan.cjs "$PWD/$image"
+          xvfb-run -a node scripts/verify-packaged-device-recovery.cjs "$PWD/$image"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
