@@ -20,7 +20,7 @@
     "test:sites": "node --test tests/sites-worker.test.mjs"
   },
   "dependencies": {
-    "ws": "^8.22.0"
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "@phosphor-icons/react": "^2.1.10",
@@ -100,5 +100,11 @@
         }
       ]
     }
+  },
+  "overrides": {
+    "app-builder-lib": { "tar": "8.1.7" },
+    "@electron/rebuild": { "node-gyp": "13.2.0" },
+    "minimatch@^9": "11.0.12",
+    "minimatch@^10": "11.0.12"
   }
 }
